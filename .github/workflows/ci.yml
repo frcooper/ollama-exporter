@@ -1,19 +1,24 @@
 name: CI
 
 on:
-  push:
   pull_request:
   workflow_call:
 
 permissions:
   contents: read
 
+# A new push to a PR cancels that PR's older run. Release runs (workflow_call)
+# get a unique group and are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
 jobs:
   test:
     runs-on: ubuntu-latest
     strategy:
       matrix:
-        python-version: ['3.11', '3.12', '3.13', '3.14']
+        python-version: ['3.11', '3.12', '3.13', '3.14', '3.15']
     steps:
       - uses: actions/checkout@v7
         with:

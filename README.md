@@ -305,7 +305,7 @@ python -m pip check
 ```
 
 The automated suite uses a simulated upstream and does not require Ollama,
-downloaded models, or a GPU. CI runs the tests on Python 3.11–3.14 and checks
+downloaded models, or a GPU. CI runs the tests on Python 3.11–3.15 and checks
 that the container builds.
 Direct dependencies are pinned in `requirements.txt`; Docker uses that same
 file. Dependabot checks Python packages, the Docker base, and Actions monthly.
