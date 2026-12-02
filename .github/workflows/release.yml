@@ -90,7 +90,7 @@ jobs:
           Dockerfile, and both Grafana dashboards. Build container images locally;
           this project does not publish container images.
 
-          Released commit: $GITHUB_SHA. Python 3.11–3.14 tests and the container
+          Released commit: $GITHUB_SHA. Python 3.11–3.15 tests and the container
           build passed for this exact commit before publication.
           EOF
           gh release create "$VERSION" --verify-tag --title "$VERSION" \
