@@ -1,12 +1,17 @@
 name: CI
 
 on:
-  push:
   pull_request:
   workflow_call:
 
 permissions:
   contents: read
+
+# A new push to a PR cancels that PR's older run. Release runs (workflow_call)
+# get a unique group and are never cancelled.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
   test:
