@@ -315,7 +315,7 @@ neither workflow publishes container images. See the
 [release procedure](.github/RELEASING.md). Documentation, tests, and CI changes
 alone do not trigger a release.
 
-Changes to `main` go through a pull request. The four Python checks and the
+Changes to `main` go through a pull request. Every Python check and the
 container build must pass, the branch must be current with `main`, and review
 conversations must be resolved. These rules also apply to administrators;
 force pushes and deletion of `main` are disabled. No second reviewer is
