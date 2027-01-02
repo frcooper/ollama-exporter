@@ -29,9 +29,10 @@ does not itself constitute a new runtime change.
    ```
 
 3. Watch the run. It rejects existing tags, older versions, and releases with
-   no shipped changes since the previous release. It reruns all four Python
-   versions and the container build against the selected commit, then creates
-   that exact tag and publishes a GitHub release with contributor release notes.
+   no shipped changes since the previous release. It reruns every Python
+   version in the CI matrix and the container build against the selected
+   commit, then creates that exact tag and publishes a GitHub release with
+   contributor release notes.
 4. Check that the release links to the tested commit and offers its source
    archives. GitHub release immutability must remain enabled so published tags
    and assets cannot be replaced. Release descriptions can still be corrected.
